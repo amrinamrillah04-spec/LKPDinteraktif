@@ -1,0 +1,2544 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LKPD Kelompok - Komponen Komputer & Troubleshooting</title>
+  <meta name="description" content="Lembar Kerja Peserta Didik interaktif untuk pembelajaran komponen komputer secara berkelompok">
+  <style>
+    /* ===== RESET & VARIABLES ===== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    :root {
+      --primary: #6366f1;
+      --primary-dark: #4f46e5;
+      --primary-light: #e0e7ff;
+      --success: #10b981;
+      --success-light: #d1fae5;
+      --warning: #f59e0b;
+      --warning-light: #fef3c7;
+      --danger: #ef4444;
+      --danger-light: #fee2e2;
+      --purple: #8b5cf6;
+      --purple-light: #f3e8ff;
+      --cyan: #06b6d4;
+      --cyan-light: #cffafe;
+      --background: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --secondary: #f1f5f9;
+      --radius: 16px;
+      --shadow: 0 4px 24px rgba(0,0,0,0.08);
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #e0e7ff 0%, #f8fafc 50%, #d1fae5 100%);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      border-bottom: none;
+      box-shadow: 0 4px 20px rgba(99, 102, 241, 0.3);
+      padding: 16px 24px;
+      color: white;
+    }
+
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-icon {
+      width: 50px;
+      height: 50px;
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(10px);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+    }
+
+    .logo-text h1 { font-size: 1.25rem; font-weight: 700; }
+    .logo-text p { font-size: 0.8rem; opacity: 0.9; }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .progress-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.2);
+      padding: 8px 14px;
+      border-radius: 25px;
+    }
+
+    .progress-track {
+      width: 120px;
+      height: 10px;
+      background: rgba(255,255,255,0.3);
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #fbbf24, #10b981);
+      border-radius: 5px;
+      transition: width 0.4s ease;
+    }
+
+    .timer {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 25px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .timer:hover { background: rgba(255,255,255,0.3); }
+    .timer.warning { background: var(--warning); color: white; }
+    .timer.danger { background: var(--danger); color: white; animation: pulse 1s infinite; }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      transition: all 0.3s;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+    }
+    .btn-primary:hover { box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5); }
+    .btn-secondary { background: var(--secondary); color: var(--text); }
+    .btn-outline { background: rgba(255,255,255,0.2); border: 2px solid rgba(255,255,255,0.3); color: white; }
+    .btn-outline:hover { background: rgba(255,255,255,0.3); }
+    .btn-success { background: linear-gradient(135deg, var(--success), #059669); color: white; }
+    .btn-warning { background: linear-gradient(135deg, var(--warning), #d97706); color: white; }
+
+    /* ===== STEP NAVIGATION ===== */
+    .step-nav {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 24px;
+      overflow-x: auto;
+    }
+
+    .step-nav::-webkit-scrollbar { height: 6px; }
+    .step-nav::-webkit-scrollbar-thumb { background: var(--primary-light); border-radius: 3px; }
+
+    .step-nav-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 24px;
+      background: var(--secondary);
+      border-radius: 30px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.3s;
+      border: 2px solid transparent;
+      font-weight: 500;
+    }
+
+    .step-item:hover { background: var(--primary-light); }
+    .step-item.active {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+    }
+    .step-item.completed { 
+      border-color: var(--success); 
+      background: var(--success-light); 
+    }
+    .step-item.completed .step-number { 
+      background: var(--success); 
+      color: white; 
+    }
+
+    .step-number {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .step-item.active .step-number { background: rgba(255,255,255,0.25); }
+
+    /* ===== MAIN CONTENT ===== */
+    .main {
+      max-width: 950px;
+      margin: 0 auto;
+      padding: 35px 24px;
+    }
+
+    .section {
+      display: none;
+      animation: fadeSlideIn 0.5s ease;
+    }
+
+    .section.active { display: block; }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== CARDS ===== */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 24px 28px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background: linear-gradient(135deg, #fafafa, #f5f5f5);
+    }
+
+    .card-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+
+    .card-icon.blue { background: var(--primary-light); }
+    .card-icon.green { background: var(--success-light); }
+    .card-icon.orange { background: var(--warning-light); }
+    .card-icon.purple { background: var(--purple-light); }
+    .card-icon.red { background: var(--danger-light); }
+    .card-icon.cyan { background: var(--cyan-light); }
+
+    .card-title { font-size: 1.2rem; font-weight: 700; }
+    .card-desc { font-size: 0.9rem; color: var(--text-muted); margin-top: 4px; }
+    .card-content { padding: 28px; }
+
+    /* ===== GROUP FORM ===== */
+    .group-form {
+      background: linear-gradient(135deg, var(--primary-light), #c7d2fe);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+
+    .group-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 24px;
+    }
+
+    .group-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      color: white;
+      box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+    }
+
+    .group-title { font-size: 1.3rem; font-weight: 700; color: var(--primary-dark); }
+    .group-subtitle { font-size: 0.9rem; color: var(--text-muted); }
+
+    .member-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .member-row {
+      display: grid;
+      grid-template-columns: auto 1fr 120px;
+      gap: 12px;
+      align-items: center;
+      padding: 14px 18px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .member-number {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+
+    .member-input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      transition: all 0.2s;
+    }
+
+    .member-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+    }
+
+    .role-badge {
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .role-ketua { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: white; }
+    .role-sekretaris { background: linear-gradient(135deg, #10b981, #059669); color: white; }
+    .role-anggota { background: var(--secondary); color: var(--text-muted); }
+
+    /* ===== FORMS ===== */
+    .form-group { margin-bottom: 22px; }
+    .form-label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 14px 18px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-size: 1rem;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+    }
+
+    textarea.form-input { min-height: 140px; resize: vertical; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .form-select {
+      width: 100%;
+      padding: 14px 18px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-size: 1rem;
+      background: white;
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='%2364748b' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10l-5 5z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+    }
+
+    .form-select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    /* ===== INTERACTIVE TABS ===== */
+    .tabs-container {
+      background: white;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .tabs-header {
+      display: flex;
+      background: var(--secondary);
+      border-bottom: 2px solid var(--border);
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 16px 20px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .tab-btn:hover { background: var(--primary-light); }
+    .tab-btn.active {
+      background: white;
+      color: var(--primary);
+      border-bottom: 3px solid var(--primary);
+      margin-bottom: -2px;
+    }
+
+    .tab-content { display: none; padding: 28px; }
+    .tab-content.active { display: block; animation: fadeSlideIn 0.4s ease; }
+
+    /* ===== INTERACTIVE GAME ===== */
+    .game-container {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-top: 24px;
+    }
+
+    .game-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .component-slots {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 15px;
+      margin-bottom: 24px;
+    }
+
+    .component-slot {
+      padding: 20px;
+      background: white;
+      border: 3px dashed var(--border);
+      border-radius: 12px;
+      text-align: center;
+      min-height: 100px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+
+    .component-slot:hover { border-color: var(--primary); background: var(--primary-light); }
+    .component-slot.filled { 
+      border-style: solid; 
+      border-color: var(--success); 
+      background: var(--success-light); 
+    }
+    .component-slot.wrong { 
+      border-style: solid; 
+      border-color: var(--danger); 
+      background: var(--danger-light); 
+    }
+
+    .slot-icon { font-size: 32px; margin-bottom: 8px; }
+    .slot-label { font-weight: 600; font-size: 0.9rem; }
+
+    .drag-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .drag-chip {
+      padding: 10px 18px;
+      background: white;
+      border: 2px solid var(--primary);
+      border-radius: 25px;
+      cursor: grab;
+      font-weight: 500;
+      transition: all 0.2s;
+      user-select: none;
+    }
+
+    .drag-chip:hover { background: var(--primary); color: white; }
+    .drag-chip:active { cursor: grabbing; transform: scale(0.95); }
+    .drag-chip.used { opacity: 0.4; pointer-events: none; }
+
+    /* ===== MEMORY GAME ===== */
+    .memory-game {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .memory-card {
+      aspect-ratio: 1;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: white;
+      transition: all 0.3s;
+      position: relative;
+      transform-style: preserve-3d;
+    }
+
+    .memory-card:hover { transform: scale(1.05); }
+    .memory-card.flipped { 
+      background: white; 
+      color: var(--text);
+      border: 2px solid var(--primary);
+    }
+    .memory-card.matched { 
+      background: var(--success-light); 
+      border: 2px solid var(--success);
+    }
+
+    .memory-card .card-front { display: none; }
+    .memory-card .card-back { display: flex; }
+    .memory-card.flipped .card-front { display: flex; flex-direction: column; }
+    .memory-card.flipped .card-back { display: none; }
+
+    /* ===== QUIZ STYLES ===== */
+    .quiz-container {
+      background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-top: 24px;
+    }
+
+    .quiz-question {
+      font-weight: 700;
+      margin-bottom: 18px;
+      font-size: 1.05rem;
+    }
+
+    .quiz-options { display: flex; flex-direction: column; gap: 12px; }
+
+    .quiz-option {
+      padding: 16px 20px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: white;
+    }
+
+    .quiz-option:hover { border-color: var(--primary); background: var(--primary-light); }
+    .quiz-option.selected { border-color: var(--primary); background: var(--primary-light); }
+    .quiz-option.correct { border-color: var(--success); background: var(--success-light); }
+    .quiz-option.incorrect { border-color: var(--danger); background: var(--danger-light); }
+
+    .quiz-option .option-letter {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .quiz-option.selected .option-letter { background: var(--primary); color: white; }
+    .quiz-option.correct .option-letter { background: var(--success); color: white; }
+    .quiz-option.incorrect .option-letter { background: var(--danger); color: white; }
+
+    .quiz-feedback {
+      margin-top: 18px;
+      padding: 16px 20px;
+      border-radius: 12px;
+      display: none;
+      font-weight: 500;
+    }
+
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.correct { background: var(--success-light); color: #166534; }
+    .quiz-feedback.incorrect { background: var(--danger-light); color: #991b1b; }
+
+    /* ===== SIMULATION ===== */
+    .simulation-container {
+      background: linear-gradient(135deg, #1e293b, #334155);
+      border-radius: var(--radius);
+      padding: 28px;
+      color: white;
+    }
+
+    .computer-visual {
+      max-width: 400px;
+      margin: 0 auto 24px;
+      position: relative;
+    }
+
+    .computer-case {
+      background: linear-gradient(135deg, #374151, #4b5563);
+      border-radius: 16px;
+      padding: 24px;
+      border: 3px solid #6b7280;
+    }
+
+    .computer-screen {
+      background: #111827;
+      border-radius: 8px;
+      padding: 20px;
+      min-height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: monospace;
+      color: #10b981;
+      margin-bottom: 16px;
+    }
+
+    .computer-buttons {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .power-btn {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #dc2626, #991b1b);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      transition: all 0.3s;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+
+    .power-btn:hover { transform: scale(1.1); }
+    .power-btn.on { background: linear-gradient(135deg, #10b981, #059669); }
+
+    .component-status {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .status-item {
+      background: rgba(255,255,255,0.1);
+      padding: 12px;
+      border-radius: 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .status-item:hover { background: rgba(255,255,255,0.2); }
+    .status-item.active { background: rgba(16, 185, 129, 0.3); border: 2px solid #10b981; }
+    .status-item.error { background: rgba(239, 68, 68, 0.3); border: 2px solid #ef4444; }
+
+    .status-icon { font-size: 24px; margin-bottom: 6px; }
+    .status-label { font-size: 0.75rem; opacity: 0.9; }
+
+    /* ===== SCOREBOARD ===== */
+    .scoreboard {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      border-radius: var(--radius);
+      padding: 40px;
+      text-align: center;
+      margin-bottom: 28px;
+      box-shadow: 0 8px 40px rgba(99, 102, 241, 0.4);
+    }
+
+    .score-label { opacity: 0.9; margin-bottom: 8px; font-size: 1.1rem; }
+    .score-total { font-size: 5rem; font-weight: 800; line-height: 1; }
+    .score-max { opacity: 0.9; margin-top: 8px; }
+
+    .score-breakdown {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 15px;
+      margin-top: 28px;
+    }
+
+    .score-card {
+      background: rgba(255,255,255,0.15);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .score-card-label { font-size: 0.85rem; opacity: 0.9; margin-bottom: 6px; }
+    .score-card-value { font-size: 1.8rem; font-weight: 700; }
+
+    /* ===== FLASHCARDS ===== */
+    .flashcard-deck {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 24px;
+    }
+
+    .flashcard {
+      perspective: 1000px;
+      height: 200px;
+      cursor: pointer;
+    }
+
+    .flashcard-inner {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+      position: relative;
+    }
+
+    .flashcard:hover .flashcard-inner { transform: rotateY(10deg); }
+    .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+
+    .flashcard-front, .flashcard-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .flashcard-front {
+      background: linear-gradient(135deg, var(--primary-light), #a5b4fc);
+      border: 2px solid var(--primary);
+    }
+
+    .flashcard-back {
+      background: linear-gradient(135deg, var(--success-light), #6ee7b7);
+      border: 2px solid var(--success);
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-icon { font-size: 48px; margin-bottom: 12px; }
+    .flashcard-title { font-size: 1.1rem; font-weight: 700; }
+    .flashcard-desc { font-size: 0.9rem; color: var(--text-muted); margin-top: 10px; line-height: 1.5; }
+
+    /* ===== NAV BUTTONS ===== */
+    .nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 28px;
+      border-top: 2px solid var(--border);
+      margin-top: 28px;
+    }
+
+    .nav-buttons .btn-group {
+      display: flex;
+      gap: 12px;
+    }
+
+    /* ===== PRINT STYLES ===== */
+    @media print {
+      .header, .step-nav, .nav-buttons, .btn, .timer, .game-container, .simulation-container { 
+        display: none !important; 
+      }
+      .section { display: block !important; page-break-inside: avoid; margin-bottom: 40px; }
+      .card { box-shadow: none !important; border: 1px solid #ddd !important; }
+      body { background: white !important; }
+      .main { max-width: 100%; padding: 0; }
+      .print-header { display: block !important; }
+      .scoreboard { background: var(--primary) !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    }
+
+    .print-header {
+      display: none;
+      text-align: center;
+      margin-bottom: 40px;
+      padding-bottom: 24px;
+      border-bottom: 3px solid var(--primary);
+    }
+
+    .print-header h1 { color: var(--primary-dark); margin-bottom: 8px; font-size: 1.8rem; }
+    .print-header p { color: var(--text-muted); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .header-content { flex-direction: column; align-items: stretch; }
+      .header-actions { justify-content: center; flex-wrap: wrap; }
+      .step-nav-content { justify-content: flex-start; }
+      .form-grid { grid-template-columns: 1fr; }
+      .member-row { grid-template-columns: auto 1fr; }
+      .member-row .role-badge { grid-column: 1 / -1; }
+      .nav-buttons { flex-direction: column; }
+      .nav-buttons .btn-group { justify-content: center; }
+      .memory-game { grid-template-columns: repeat(3, 1fr); }
+      .tabs-header { flex-wrap: wrap; }
+      .tab-btn { flex: 1 1 50%; }
+    }
+
+    /* ===== ACHIEVEMENT BADGES ===== */
+    .achievement {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: white;
+      border-radius: 25px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin: 4px;
+    }
+
+    .achievement.locked { background: var(--secondary); color: var(--text-muted); }
+    .achievement.gold { background: linear-gradient(135deg, #fbbf24, #d97706); }
+    .achievement.silver { background: linear-gradient(135deg, #9ca3af, #6b7280); }
+    .achievement.bronze { background: linear-gradient(135deg, #d97706, #92400e); }
+
+    /* ===== TOOLTIP ===== */
+    .tooltip {
+      position: relative;
+    }
+
+    .tooltip::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 8px 12px;
+      background: var(--text);
+      color: white;
+      font-size: 0.8rem;
+      border-radius: 8px;
+      white-space: nowrap;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.2s;
+    }
+
+    .tooltip:hover::after { opacity: 1; visibility: visible; }
+  </style>
+</head>
+<body>
+  <!-- Print Header -->
+  <div class="print-header">
+    <h1>📋 LEMBAR KERJA PESERTA DIDIK (LKPD)</h1>
+    <p>Komponen Komputer & Troubleshooting Dasar - Kerja Kelompok</p>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <div class="logo">
+        <div class="logo-icon">👥</div>
+        <div class="logo-text">
+          <h1>LKPD Kelompok Interaktif</h1>
+          <p>Komponen & Troubleshooting</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="progress-bar">
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+          </div>
+          <span id="progressText" style="font-weight: 700;">0%</span>
+        </div>
+        <div class="timer" id="timer" onclick="toggleTimer()">
+          ⏱️ <span id="timerText">90:00</span>
+        </div>
+        <button class="btn btn-outline" onclick="resetAll()">🔄 Reset</button>
+        <button class="btn btn-outline" onclick="printResults()">🖨️ Cetak</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Step Navigation -->
+  <nav class="step-nav">
+    <div class="step-nav-content">
+      <div class="step-item active" onclick="goToStep(0)" data-step="0">
+        <span class="step-number">1</span>
+        <span>👥 Identitas Kelompok</span>
+      </div>
+      <div class="step-item" onclick="goToStep(1)" data-step="1">
+        <span class="step-number">2</span>
+        <span>📖 Materi Interaktif</span>
+      </div>
+      <div class="step-item" onclick="goToStep(2)" data-step="2">
+        <span class="step-number">3</span>
+        <span>🎮 Aktivitas & Game</span>
+      </div>
+      <div class="step-item" onclick="goToStep(3)" data-step="3">
+        <span class="step-number">4</span>
+        <span>🧪 Simulasi & Latihan</span>
+      </div>
+      <div class="step-item" onclick="goToStep(4)" data-step="4">
+        <span class="step-number">5</span>
+        <span>📊 Hasil Kelompok</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main">
+    <!-- ===== SECTION 0: IDENTITAS KELOMPOK ===== -->
+    <section class="section active" id="section0">
+      <div class="group-form">
+        <div class="group-header">
+          <div class="group-icon">👥</div>
+          <div>
+            <div class="group-title">Identitas Kelompok</div>
+            <div class="group-subtitle">Lengkapi data kelompok Anda sebelum memulai pembelajaran</div>
+          </div>
+        </div>
+
+        <div class="form-grid" style="margin-bottom: 24px;">
+          <div class="form-group">
+            <label class="form-label">Nama Kelompok *</label>
+            <input type="text" class="member-input" id="namaKelompok" placeholder="Contoh: Kelompok Cyber, Tim Alpha">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Kelas *</label>
+            <input type="text" class="member-input" id="kelas" placeholder="Contoh: X,FD IKH&AKH ">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tanggal</label>
+            <input type="date" class="member-input" id="tanggal">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nama Sekolah</label>
+            <input type="text" class="member-input" id="sekolah" placeholder="Masukkan nama sekolah">
+          </div>
+        </div>
+
+        <h4 style="margin-bottom: 16px; color: var(--primary-dark);">📝 Anggota Kelompok (maksimal 5 orang)</h4>
+        <div class="member-list">
+          <div class="member-row">
+            <div class="member-number">1</div>
+            <input type="text" class="member-input" id="member1" placeholder="Nama anggota ke-1 (Ketua)">
+            <div class="role-badge role-ketua">👑 Ketua</div>
+          </div>
+          <div class="member-row">
+            <div class="member-number">2</div>
+            <input type="text" class="member-input" id="member2" placeholder="Nama anggota ke-2 (Sekretaris)">
+            <div class="role-badge role-sekretaris">📝 Sekretaris</div>
+          </div>
+          <div class="member-row">
+            <div class="member-number">3</div>
+            <input type="text" class="member-input" id="member3" placeholder="Nama anggota ke-3">
+            <div class="role-badge role-anggota">Anggota</div>
+          </div>
+          <div class="member-row">
+            <div class="member-number">4</div>
+            <input type="text" class="member-input" id="member4" placeholder="Nama anggota ke-4 (opsional)">
+            <div class="role-badge role-anggota">Anggota</div>
+          </div>
+          <div class="member-row">
+            <div class="member-number">5</div>
+            <input type="text" class="member-input" id="member5" placeholder="Nama anggota ke-5 (opsional)">
+            <div class="role-badge role-anggota">Anggota</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon green">🎯</div>
+          <div>
+            <div class="card-title">Tujuan Pembelajaran</div>
+            <div class="card-desc">Kompetensi yang akan kelompok Anda capai hari ini</div>
+          </div>
+        </div>
+        <div class="card-content">
+          <div style="background: linear-gradient(135deg, #e0e7ff, #c7d2fe); border-radius: 14px; padding: 24px;">
+            <h4 style="margin-bottom: 16px; color: var(--primary-dark);">Setelah menyelesaikan LKPD ini, peserta didik mampu:</h4>
+            <ul style="list-style: none; padding: 0;">
+              <li style="padding: 12px 0; padding-left: 40px; position: relative; border-bottom: 1px dashed #cbd5e1;">
+                <span style="position: absolute; left: 0; width: 28px; height: 28px; background: var(--success); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: bold;">✓</span>
+                Mengidentifikasi komponen-komponen utama komputer (internal & eksternal)
+              </li>
+              <li style="padding: 12px 0; padding-left: 40px; position: relative; border-bottom: 1px dashed #cbd5e1;">
+                <span style="position: absolute; left: 0; width: 28px; height: 28px; background: var(--success); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: bold;">✓</span>
+                Menjelaskan fungsi masing-masing komponen komputer secara kolaboratif
+              </li>
+              <li style="padding: 12px 0; padding-left: 40px; position: relative; border-bottom: 1px dashed #cbd5e1;">
+                <span style="position: absolute; left: 0; width: 28px; height: 28px; background: var(--success); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: bold;">✓</span>
+                Membedakan komponen input, proses, output, dan storage melalui aktivitas interaktif
+              </li>
+              <li style="padding: 12px 0; padding-left: 40px; position: relative; border-bottom: 1px dashed #cbd5e1;">
+                <span style="position: absolute; left: 0; width: 28px; height: 28px; background: var(--success); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: bold;">✓</span>
+                Melakukan troubleshooting dasar melalui simulasi kelompok
+              </li>
+              <li style="padding: 12px 0; padding-left: 40px; position: relative;">
+                <span style="position: absolute; left: 0; width: 28px; height: 28px; background: var(--success); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: bold;">✓</span>
+                Bekerjasama dalam memecahkan masalah komputer
+              </li>
+            </ul>
+          </div>
+          <p style="margin-top: 24px; text-align: center; padding: 18px; background: var(--warning-light); border-radius: 12px; font-size: 1rem;">
+            | 👥 Mode: <strong>Kerja Kelompok</strong> |
+          </p>
+        </div>
+      </div>
+
+      <div class="nav-buttons">
+        <div></div>
+        <button class="btn btn-primary" onclick="goToStep(1)">Mulai Pembelajaran →</button>
+      </div>
+    </section>
+
+    <!-- ===== SECTION 1: MATERI INTERAKTIF ===== -->
+    <section class="section" id="section1">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon blue">📖</div>
+          <div>
+            <div class="card-title">Materi Pembelajaran Interaktif</div>
+            <div class="card-desc">Pelajari materi berikut bersama kelompok</div>
+          </div>
+        </div>
+        <div class="card-content">
+          <!-- Tabs untuk Materi -->
+          <div class="tabs-container">
+            <div class="tabs-header">
+              <button class="tab-btn active" onclick="switchTab('pengantar')">🖥️ Pengantar</button>
+              <button class="tab-btn" onclick="switchTab('internal')">⚙️ Internal</button>
+              <button class="tab-btn" onclick="switchTab('eksternal')">🖱️ Eksternal</button>
+              <button class="tab-btn" onclick="switchTab('troubleshoot')">🛠️ Troubleshooting</button>
+            </div>
+
+            <!-- Tab Pengantar -->
+            <div class="tab-content active" id="tab-pengantar">
+              <h3 style="margin-bottom: 16px; color: var(--primary-dark);">🖥️ Pengenalan Komponen Komputer</h3>
+              <p style="font-size: 1rem; line-height: 1.8; margin-bottom: 20px;">
+                <strong>Komputer</strong> adalah perangkat elektronik yang dapat menerima, memproses, menyimpan, dan menghasilkan data. 
+                Komputer terdiri dari berbagai komponen yang saling bekerja sama untuk menjalankan berbagai tugas.
+              </p>
+
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-bottom: 24px;">
+                <div style="padding: 24px; background: linear-gradient(135deg, #dbeafe, #bfdbfe); border-radius: 14px; border-left: 5px solid var(--primary);">
+                  <h4 style="margin-bottom: 12px; display: flex; align-items: center; gap: 10px;">⚙️ Komponen Internal</h4>
+                  <p style="font-size: 0.95rem; color: var(--text-muted);">
+                    Komponen yang berada <strong>di dalam casing</strong> komputer seperti CPU, RAM, Motherboard, Storage, PSU, dan VGA Card
+                  </p>
+                </div>
+                <div style="padding: 24px; background: linear-gradient(135deg, #dcfce7, #bbf7d0); border-radius: 14px; border-left: 5px solid var(--success);">
+                  <h4 style="margin-bottom: 12px; display: flex; align-items: center; gap: 10px;">🖱️ Komponen Eksternal</h4>
+                  <p style="font-size: 0.95rem; color: var(--text-muted);">
+                    Komponen yang berada <strong>di luar casing</strong> seperti Monitor, Keyboard, Mouse, Printer, Speaker, Webcam
+                  </p>
+                </div>
+              </div>
+
+              <!-- Flashcard Interactive -->
+              <h4 style="margin-bottom: 16px;">🃏 Flashcard Interaktif - Klik untuk Balik!</h4>
+              <div class="flashcard-deck">
+                <div class="flashcard" onclick="flipCard(this)">
+                  <div class="flashcard-inner">
+                    <div class="flashcard-front">
+                      <div class="flashcard-icon">🧠</div>
+                      <div class="flashcard-title">CPU</div>
+                    </div>
+                    <div class="flashcard-back">
+                      <div class="flashcard-title">Central Processing Unit</div>
+                      <div class="flashcard-desc">Otak komputer yang memproses semua instruksi. Kecepatan diukur dalam GHz.</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                  <div class="flashcard-inner">
+                    <div class="flashcard-front">
+                      <div class="flashcard-icon">💾</div>
+                      <div class="flashcard-title">RAM</div>
+                    </div>
+                    <div class="flashcard-back">
+                      <div class="flashcard-title">Random Access Memory</div>
+                      <div class="flashcard-desc">Memori sementara untuk data yang sedang diproses. Data hilang saat komputer mati.</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                  <div class="flashcard-inner">
+                    <div class="flashcard-front">
+                      <div class="flashcard-icon">⚡</div>
+                      <div class="flashcard-title">PSU</div>
+                    </div>
+                    <div class="flashcard-back">
+                      <div class="flashcard-title">Power Supply Unit</div>
+                      <div class="flashcard-desc">Mengubah listrik AC menjadi DC untuk semua komponen komputer.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab Internal -->
+            <div class="tab-content" id="tab-internal">
+              <h3 style="margin-bottom: 16px; color: var(--primary-dark);">⚙️ Komponen Internal Komputer</h3>
+              <p style="margin-bottom: 20px;">Komponen internal adalah bagian-bagian komputer yang berada di dalam casing dan tidak terlihat dari luar.</p>
+              
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+                <div style="padding: 20px; background: linear-gradient(135deg, #f8fafc, #f1f5f9); border-radius: 14px; border-left: 5px solid var(--primary);">
+                  <h4 style="margin-bottom: 10px; color: var(--primary-dark);">🧠 CPU (Central Processing Unit)</h4>
+                  <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 10px;">Otak komputer yang memproses semua instruksi dan perhitungan.</p>
+                  <ul style="font-size: 0.9rem; color: var(--text-muted); padding-left: 18px;">
+                    <li>Kecepatan diukur dalam GHz</li>
+                    <li>Memiliki core (inti) untuk multitasking</li>
+                    <li>Contoh: Intel Core i7, AMD Ryzen 5</li>
+                  </ul>
+                </div>
+                <div style="padding: 20px; background: linear-gradient(135deg, #f8fafc, #f1f5f9); border-radius: 14px; border-left: 5px solid var(--success);">
+                  <h4 style="margin-bottom: 10px; color: var(--success);">💾 RAM (Random Access Memory)</h4>
+                  <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 10px;">Memori sementara untuk data yang sedang diproses.</p>
+                  <ul style="font-size: 0.9rem; color: var(--text-muted); padding-left: 18px;">
+                    <li>Data hilang saat komputer mati</li>
+                    <li>Semakin besar = multitasking lancar</li>
+                    <li>Contoh: DDR4 8GB, DDR5 16GB</li>
+                  </ul>
+                </div>
+                <div style="padding: 20px; background: linear-gradient(135deg, #f8fafc, #f1f5f9); border-radius: 14px; border-left: 5px solid var(--warning);">
+                  <h4 style="margin-bottom: 10px; color: var(--warning);">🔌 Motherboard</h4>
+                  <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 10px;">Papan sirkuit utama yang menghubungkan semua komponen.</p>
+                  <ul style="font-size: 0.9rem; color: var(--text-muted); padding-left: 18px;">
+                    <li>Menyediakan slot untuk komponen</li>
+                    <li>Memiliki chipset pengatur data</li>
+                    <li>Contoh: ASUS ROG, Gigabyte Aorus</li>
+                  </ul>
+                </div>
+                <div style="padding: 20px; background: linear-gradient(135deg, #f8fafc, #f1f5f9); border-radius: 14px; border-left: 5px solid var(--danger);">
+                  <h4 style="margin-bottom: 10px; color: var(--danger);">⚡ Power Supply (PSU)</h4>
+                  <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 10px;">Mengubah listrik AC menjadi DC untuk komponen.</p>
+                  <ul style="font-size: 0.9rem; color: var(--text-muted); padding-left: 18px;">
+                    <li>Daya diukur dalam Watt (W)</li>
+                    <li>Efisiensi: 80+ Bronze, Gold, Platinum</li>
+                    <li>Contoh: PSU 550W, 750W Modular</li>
+                  </ul>
+                </div>
+                <div style="padding: 20px; background: linear-gradient(135deg, #f8fafc, #f1f5f9); border-radius: 14px; border-left: 5px solid var(--purple);">
+                  <h4 style="margin-bottom: 10px; color: var(--purple);">💿 Storage (HDD/SSD)</h4>
+                  <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 10px;">Media penyimpanan data secara permanen.</p>
+                  <ul style="font-size: 0.9rem; color: var(--text-muted); padding-left: 18px;">
+                    <li>HDD: Murah, besar, lebih lambat</li>
+                    <li>SSD: Cepat, tahan guncangan</li>
+                    <li>Contoh: HDD 1TB, SSD NVMe 512GB</li>
+                  </ul>
+                </div>
+                <div style="padding: 20px; background: linear-gradient(135deg, #f8fafc, #f1f5f9); border-radius: 14px; border-left: 5px solid var(--cyan);">
+                  <h4 style="margin-bottom: 10px; color: var(--cyan);">🎮 VGA Card (GPU)</h4>
+                  <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 10px;">Memproses dan menampilkan output grafis.</p>
+                  <ul style="font-size: 0.9rem; color: var(--text-muted); padding-left: 18px;">
+                    <li>Penting untuk gaming & desain</li>
+                    <li>Memiliki VRAM sendiri</li>
+                    <li>Contoh: NVIDIA RTX 4060, AMD RX 7600</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab Eksternal -->
+            <div class="tab-content" id="tab-eksternal">
+              <h3 style="margin-bottom: 16px; color: var(--primary-dark);">🖱️ Komponen Eksternal Komputer</h3>
+              <p style="margin-bottom: 20px;">Komponen eksternal adalah perangkat yang terhubung dari luar komputer, dibagi menjadi perangkat input dan output.</p>
+              
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px;">
+                <div style="padding: 20px; background: linear-gradient(135deg, #dbeafe, #bfdbfe); border-radius: 14px;">
+                  <h4 style="margin-bottom: 14px; text-align: center;">📥 Perangkat INPUT</h4>
+                  <p style="text-align: center; font-size: 0.9rem; color: var(--text-muted); margin-bottom: 14px;">Memasukkan data ke komputer</p>
+                  <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;">
+                    <span style="padding: 10px 16px; background: white; border-radius: 25px; font-size: 0.9rem;">⌨️ Keyboard</span>
+                    <span style="padding: 10px 16px; background: white; border-radius: 25px; font-size: 0.9rem;">🖱️ Mouse</span>
+                    <span style="padding: 10px 16px; background: white; border-radius: 25px; font-size: 0.9rem;">📷 Webcam</span>
+                    <span style="padding: 10px 16px; background: white; border-radius: 25px; font-size: 0.9rem;">🎤 Microphone</span>
+                    <span style="padding: 10px 16px; background: white; border-radius: 25px; font-size: 0.9rem;">🖊️ Scanner</span>
+                  </div>
+                </div>
+                <div style="padding: 20px; background: linear-gradient(135deg, #dcfce7, #bbf7d0); border-radius: 14px;">
+                  <h4 style="margin-bottom: 14px; text-align: center;">📤 Perangkat OUTPUT</h4>
+                  <p style="text-align: center; font-size: 0.9rem; color: var(--text-muted); margin-bottom: 14px;">Menampilkan hasil dari komputer</p>
+                  <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;">
+                    <span style="padding: 10px 16px; background: white; border-radius: 25px; font-size: 0.9rem;">🖥️ Monitor</span>
+                    <span style="padding: 10px 16px; background: white; border-radius: 25px; font-size: 0.9rem;">🖨️ Printer</span>
+                    <span style="padding: 10px 16px; background: white; border-radius: 25px; font-size: 0.9rem;">🔊 Speaker</span>
+                    <span style="padding: 10px 16px; background: white; border-radius: 25px; font-size: 0.9rem;">🎧 Headphone</span>
+                    <span style="padding: 10px 16px; background: white; border-radius: 25px; font-size: 0.9rem;">📽️ Projector</span>
+                  </div>
+                </div>
+              </div>
+
+              <div style="padding: 20px; background: var(--warning-light); border-radius: 14px;">
+                <h4 style="margin-bottom: 10px;">💡 Tahukah Kamu?</h4>
+                <p style="font-size: 0.95rem;">Beberapa perangkat seperti <strong>Touchscreen</strong> dan <strong>Headset VR</strong> bisa berfungsi sebagai perangkat INPUT dan OUTPUT sekaligus!</p>
+              </div>
+            </div>
+
+            <!-- Tab Troubleshooting -->
+            <div class="tab-content" id="tab-troubleshoot">
+              <h3 style="margin-bottom: 16px; color: var(--primary-dark);">🛠️ Langkah-Langkah Troubleshooting</h3>
+              <p style="margin-bottom: 20px;">
+                <strong>Troubleshooting</strong> adalah proses sistematis untuk mengidentifikasi dan menyelesaikan masalah pada sistem komputer.
+              </p>
+              
+              <div style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px;">
+                <div style="display: flex; align-items: flex-start; gap: 18px; padding: 20px; background: linear-gradient(135deg, #f8fafc, #f1f5f9); border-radius: 14px; border: 1px solid var(--border);">
+                  <div style="width: 48px; height: 48px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.2rem; flex-shrink: 0;">1</div>
+                  <div>
+                    <h4 style="margin-bottom: 6px; color: var(--primary-dark);">Identifikasi Masalah</h4>
+                    <p style="font-size: 0.95rem; color: var(--text-muted);">Kumpulkan informasi tentang gejala. Tanya: Apa yang terjadi? Kapan mulai terjadi? Apa yang berubah?</p>
+                  </div>
+                </div>
+                <div style="display: flex; align-items: flex-start; gap: 18px; padding: 20px; background: linear-gradient(135deg, #f8fafc, #f1f5f9); border-radius: 14px; border: 1px solid var(--border);">
+                  <div style="width: 48px; height: 48px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.2rem; flex-shrink: 0;">2</div>
+                  <div>
+                    <h4 style="margin-bottom: 6px; color: var(--primary-dark);">Tentukan Penyebab</h4>
+                    <p style="font-size: 0.95rem; color: var(--text-muted);">Analisis kemungkinan penyebab berdasarkan gejala yang diamati. Buat daftar hipotesis.</p>
+                  </div>
+                </div>
+                <div style="display: flex; align-items: flex-start; gap: 18px; padding: 20px; background: linear-gradient(135deg, #f8fafc, #f1f5f9); border-radius: 14px; border: 1px solid var(--border);">
+                  <div style="width: 48px; height: 48px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.2rem; flex-shrink: 0;">3</div>
+                  <div>
+                    <h4 style="margin-bottom: 6px; color: var(--primary-dark);">Rencanakan Solusi</h4>
+                    <p style="font-size: 0.95rem; color: var(--text-muted);">Buat daftar solusi yang mungkin, urutkan dari yang paling sederhana dan tidak berisiko.</p>
+                  </div>
+                </div>
+                <div style="display: flex; align-items: flex-start; gap: 18px; padding: 20px; background: linear-gradient(135deg, #f8fafc, #f1f5f9); border-radius: 14px; border: 1px solid var(--border);">
+                  <div style="width: 48px; height: 48px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.2rem; flex-shrink: 0;">4</div>
+                  <div>
+                    <h4 style="margin-bottom: 6px; color: var(--primary-dark);">Terapkan Solusi</h4>
+                    <p style="font-size: 0.95rem; color: var(--text-muted);">Jalankan perbaikan satu per satu, mulai dari solusi paling sederhana.</p>
+                  </div>
+                </div>
+                <div style="display: flex; align-items: flex-start; gap: 18px; padding: 20px; background: linear-gradient(135deg, #f8fafc, #f1f5f9); border-radius: 14px; border: 1px solid var(--border);">
+                  <div style="width: 48px; height: 48px; background: linear-gradient(135deg, var(--success), #059669); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.2rem; flex-shrink: 0;">5</div>
+                  <div>
+                    <h4 style="margin-bottom: 6px; color: var(--success);">Verifikasi Hasil</h4>
+                    <p style="font-size: 0.95rem; color: var(--text-muted);">Pastikan masalah sudah teratasi dan dokumentasikan langkah-langkah yang dilakukan.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tabel Masalah Umum -->
+              <h4 style="margin-bottom: 14px;">⚠️ Masalah Umum & Solusinya</h4>
+              <div style="overflow-x: auto; border-radius: 14px; border: 1px solid var(--border);">
+                <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
+                  <thead>
+                    <tr style="background: var(--primary-light);">
+                      <th style="padding: 14px 18px; text-align: left; font-weight: 600;">Masalah</th>
+                      <th style="padding: 14px 18px; text-align: left; font-weight: 600;">Kemungkinan Penyebab</th>
+                      <th style="padding: 14px 18px; text-align: left; font-weight: 600;">Solusi</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr style="border-bottom: 1px solid var(--border);">
+                      <td style="padding: 14px 18px;"><strong>🔴 Tidak menyala</strong></td>
+                      <td style="padding: 14px 18px;">Kabel power, PSU rusak</td>
+                      <td style="padding: 14px 18px;">Cek kabel, tes PSU lain</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid var(--border); background: #fafafa;">
+                      <td style="padding: 14px 18px;"><strong>⚫ Layar blank</strong></td>
+                      <td style="padding: 14px 18px;">Kabel VGA longgar, RAM</td>
+                      <td style="padding: 14px 18px;">Cek kabel, pasang ulang RAM</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid var(--border);">
+                      <td style="padding: 14px 18px;"><strong>🐌 Sangat lambat</strong></td>
+                      <td style="padding: 14px 18px;">RAM penuh, virus, storage</td>
+                      <td style="padding: 14px 18px;">Tutup app, scan antivirus</td>
+                    </tr>
+                    <tr style="background: #fafafa;">
+                      <td style="padding: 14px 18px;"><strong>💙 Blue Screen</strong></td>
+                      <td style="padding: 14px 18px;">Driver error, RAM, overheat</td>
+                      <td style="padding: 14px 18px;">Update driver, cek suhu</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" onclick="goToStep(0)">← Kembali</button>
+        <button class="btn btn-primary" onclick="goToStep(2)">Lanjut ke Aktivitas →</button>
+      </div>
+    </section>
+
+    <!-- ===== SECTION 2: AKTIVITAS & GAME ===== -->
+    <section class="section" id="section2">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon orange">🎮</div>
+          <div>
+            <div class="card-title">Aktivitas Kelompok & Game Interaktif</div>
+            <div class="card-desc">Kerjakan bersama kelompok </div>
+          </div>
+        </div>
+        <div class="card-content">
+          <!-- Aktivitas 1: Brainstorming Kelompok -->
+          <div style="background: linear-gradient(135deg, #dbeafe, #bfdbfe); border-radius: 14px; padding: 24px; margin-bottom: 24px;">
+            <h4 style="margin-bottom: 16px; display: flex; align-items: center; gap: 10px;">
+              <span style="width: 32px; height: 32px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700;">A</span>
+              Brainstorming Kelompok 
+            </h4>
+            <p style="margin-bottom: 16px; font-size: 0.95rem; color: var(--text-muted);">
+              Diskusikan bersama kelompok dan tuliskan <strong>minimal 8 komponen komputer</strong> beserta fungsinya yang kalian ketahui!
+            </p>
+            <textarea class="form-input" id="brainstorming" rows="6" placeholder="Contoh:
+1. CPU - Memproses semua instruksi komputer"></textarea>
+          </div>
+
+          <!-- Aktivitas 2: Mencocokkan Komponen -->
+          <div style="background: linear-gradient(135deg, #dcfce7, #bbf7d0); border-radius: 14px; padding: 24px; margin-bottom: 24px;">
+            <h4 style="margin-bottom: 16px; display: flex; align-items: center; gap: 10px;">
+              <span style="width: 32px; height: 32px; background: var(--success); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700;">B</span>
+              Mencocokkan Komponen & Fungsi 
+            </h4>
+            <p style="margin-bottom: 16px; font-size: 0.95rem; color: var(--text-muted);">
+              Pilih fungsi yang tepat untuk setiap komponen berikut:
+            </p>
+            
+            <div style="display: flex; flex-direction: column; gap: 14px;">
+              <div style="display: grid; grid-template-columns: 120px 1fr; gap: 14px; align-items: center;">
+                <span style="font-weight: 600; padding: 10px; background: white; border-radius: 8px; text-align: center;">🧠 CPU</span>
+                <select class="form-select" id="match1">
+                  <option value="">-- Pilih fungsi --</option>
+                  <option value="a">Menyimpan data sementara</option>
+                  <option value="b">Memproses instruksi</option>
+                  <option value="c">Menyediakan daya listrik</option>
+                  <option value="d">Menampilkan grafis</option>
+                </select>
+              </div>
+              <div style="display: grid; grid-template-columns: 120px 1fr; gap: 14px; align-items: center;">
+                <span style="font-weight: 600; padding: 10px; background: white; border-radius: 8px; text-align: center;">💾 RAM</span>
+                <select class="form-select" id="match2">
+                  <option value="">-- Pilih fungsi --</option>
+                  <option value="a">Menyimpan data sementara</option>
+                  <option value="b">Memproses instruksi</option>
+                  <option value="c">Menyediakan daya listrik</option>
+                  <option value="d">Menampilkan grafis</option>
+                </select>
+              </div>
+              <div style="display: grid; grid-template-columns: 120px 1fr; gap: 14px; align-items: center;">
+                <span style="font-weight: 600; padding: 10px; background: white; border-radius: 8px; text-align: center;">💿 Storage</span>
+                <select class="form-select" id="match3">
+                  <option value="">-- Pilih fungsi --</option>
+                  <option value="a">Memproses grafis</option>
+                  <option value="b">Menyimpan data permanen</option>
+                  <option value="c">Menghubungkan komponen</option>
+                  <option value="d">Memberikan daya</option>
+                </select>
+              </div>
+              <div style="display: grid; grid-template-columns: 120px 1fr; gap: 14px; align-items: center;">
+                <span style="font-weight: 600; padding: 10px; background: white; border-radius: 8px; text-align: center;">🎮 VGA</span>
+                <select class="form-select" id="match4">
+                  <option value="">-- Pilih fungsi --</option>
+                  <option value="a">Menyimpan data</option>
+                  <option value="b">Memproses perhitungan</option>
+                  <option value="c">Memproses dan menampilkan grafis</option>
+                  <option value="d">Mengubah listrik</option>
+                </select>
+              </div>
+              <div style="display: grid; grid-template-columns: 120px 1fr; gap: 14px; align-items: center;">
+                <span style="font-weight: 600; padding: 10px; background: white; border-radius: 8px; text-align: center;">⚡ PSU</span>
+                <select class="form-select" id="match5">
+                  <option value="">-- Pilih fungsi --</option>
+                  <option value="a">Menyimpan data</option>
+                  <option value="b">Memproses instruksi</option>
+                  <option value="c">Menampilkan output</option>
+                  <option value="d">Menyuplai daya listrik</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Game: Drag & Drop Komponen -->
+          <div class="game-container">
+            <div class="game-title">🎯 Game: Klasifikasi Komponen</div>
+            <p style="margin-bottom: 20px; font-size: 0.95rem;">Klik komponen di bawah, lalu klik kategori yang tepat untuk menempatkannya!</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 20px;">
+              <div class="component-slot" onclick="placeComponent('input')" id="slot-input">
+                <div class="slot-icon">📥</div>
+                <div class="slot-label">INPUT</div>
+                <div class="slot-items" id="items-input" style="margin-top: 10px; font-size: 0.85rem;"></div>
+              </div>
+              <div class="component-slot" onclick="placeComponent('proses')" id="slot-proses">
+                <div class="slot-icon">⚙️</div>
+                <div class="slot-label">PROSES</div>
+                <div class="slot-items" id="items-proses" style="margin-top: 10px; font-size: 0.85rem;"></div>
+              </div>
+              <div class="component-slot" onclick="placeComponent('output')" id="slot-output">
+                <div class="slot-icon">📤</div>
+                <div class="slot-label">OUTPUT</div>
+                <div class="slot-items" id="items-output" style="margin-top: 10px; font-size: 0.85rem;"></div>
+              </div>
+              <div class="component-slot" onclick="placeComponent('storage')" id="slot-storage">
+                <div class="slot-icon">💾</div>
+                <div class="slot-label">STORAGE</div>
+                <div class="slot-items" id="items-storage" style="margin-top: 10px; font-size: 0.85rem;"></div>
+              </div>
+            </div>
+
+            <div class="drag-items" id="dragItems">
+              <div class="drag-chip" onclick="selectComponent(this, 'Keyboard', 'input')">⌨️ Keyboard</div>
+              <div class="drag-chip" onclick="selectComponent(this, 'CPU', 'proses')">🧠 CPU</div>
+              <div class="drag-chip" onclick="selectComponent(this, 'Monitor', 'output')">🖥️ Monitor</div>
+              <div class="drag-chip" onclick="selectComponent(this, 'HDD', 'storage')">💿 HDD</div>
+              <div class="drag-chip" onclick="selectComponent(this, 'Mouse', 'input')">🖱️ Mouse</div>
+              <div class="drag-chip" onclick="selectComponent(this, 'RAM', 'proses')">💾 RAM</div>
+              <div class="drag-chip" onclick="selectComponent(this, 'Printer', 'output')">🖨️ Printer</div>
+              <div class="drag-chip" onclick="selectComponent(this, 'SSD', 'storage')">⚡ SSD</div>
+              <div class="drag-chip" onclick="selectComponent(this, 'Webcam', 'input')">📷 Webcam</div>
+              <div class="drag-chip" onclick="selectComponent(this, 'Speaker', 'output')">🔊 Speaker</div>
+            </div>
+
+            <div style="margin-top: 20px; text-align: center;">
+              <span id="gameScore" style="font-weight: 700; font-size: 1.1rem;">Skor: 0/10</span>
+              <button class="btn btn-warning" onclick="resetGame()" style="margin-left: 15px;">🔄 Reset Game</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" onclick="goToStep(1)">← Kembali</button>
+        <button class="btn btn-primary" onclick="goToStep(3)">Lanjut ke Simulasi →</button>
+      </div>
+    </section>
+
+    <!-- ===== SECTION 3: SIMULASI & LATIHAN ===== -->
+    <section class="section" id="section3">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon purple">🧪</div>
+          <div>
+            <div class="card-title">Simulasi Troubleshooting & Latihan</div>
+            <div class="card-desc">Praktikkan troubleshooting bersama kelompok </div>
+          </div>
+        </div>
+        <div class="card-content">
+          <!-- Simulasi Komputer -->
+          <div class="simulation-container">
+            <h4 style="text-align: center; margin-bottom: 20px;">🖥️ Simulasi Troubleshooting Komputer</h4>
+            
+            <div class="computer-visual">
+              <div class="computer-case">
+                <div class="computer-screen" id="computerScreen">
+                  <span id="screenText">💤 Komputer Mati</span>
+                </div>
+                <div class="computer-buttons">
+                  <button class="power-btn" id="powerBtn" onclick="togglePower()">⏻</button>
+                </div>
+              </div>
+              
+              <div class="component-status">
+                <div class="status-item" id="status-psu" onclick="toggleComponent('psu')">
+                  <div class="status-icon">⚡</div>
+                  <div class="status-label">PSU</div>
+                </div>
+                <div class="status-item" id="status-cpu" onclick="toggleComponent('cpu')">
+                  <div class="status-icon">🧠</div>
+                  <div class="status-label">CPU</div>
+                </div>
+                <div class="status-item" id="status-ram" onclick="toggleComponent('ram')">
+                  <div class="status-icon">💾</div>
+                  <div class="status-label">RAM</div>
+                </div>
+                <div class="status-item" id="status-storage" onclick="toggleComponent('storage')">
+                  <div class="status-icon">💿</div>
+                  <div class="status-label">Storage</div>
+                </div>
+                <div class="status-item" id="status-vga" onclick="toggleComponent('vga')">
+                  <div class="status-icon">🎮</div>
+                  <div class="status-label">VGA</div>
+                </div>
+                <div class="status-item" id="status-cable" onclick="toggleComponent('cable')">
+                  <div class="status-icon">🔌</div>
+                  <div class="status-label">Kabel</div>
+                </div>
+              </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 20px;">
+              <p style="margin-bottom: 15px; opacity: 0.9;">Klik komponen untuk mengaktifkan/menonaktifkan, lalu coba nyalakan komputer!</p>
+              <button class="btn btn-warning" onclick="randomizeProblem()">🎲 Masalah Acak</button>
+              <button class="btn btn-secondary" onclick="resetSimulation()" style="margin-left: 10px;">🔄 Reset</button>
+            </div>
+          </div>
+
+          <!-- Quiz Troubleshooting -->
+          <div class="quiz-container" style="margin-top: 24px;">
+            <h4 style="margin-bottom: 20px;">🧪 Quiz Troubleshooting Kelompok</h4>
+            
+            <div class="quiz-item" id="quiz1">
+              <p class="quiz-question">1. Komputer tidak menyala sama sekali. Komponen apa yang kemungkinan bermasalah?</p>
+              <div class="quiz-options">
+                <div class="quiz-option" onclick="selectQuiz(this, 'q1', 'a')" data-correct="true">
+                  <span class="option-letter">A</span> PSU atau kabel power
+                </div>
+                <div class="quiz-option" onclick="selectQuiz(this, 'q1', 'b')">
+                  <span class="option-letter">B</span> VGA Card
+                </div>
+                <div class="quiz-option" onclick="selectQuiz(this, 'q1', 'c')">
+                  <span class="option-letter">C</span> Keyboard
+                </div>
+                <div class="quiz-option" onclick="selectQuiz(this, 'q1', 'd')">
+                  <span class="option-letter">D</span> Speaker
+                </div>
+              </div>
+              <div class="quiz-feedback" id="feedback-q1"></div>
+            </div>
+
+            <div class="quiz-item" id="quiz2" style="margin-top: 24px;">
+              <p class="quiz-question">2. Komputer menyala tapi layar tetap hitam. Apa yang harus dicek pertama?</p>
+              <div class="quiz-options">
+                <div class="quiz-option" onclick="selectQuiz(this, 'q2', 'a')">
+                  <span class="option-letter">A</span> Keyboard dan mouse
+                </div>
+                <div class="quiz-option" onclick="selectQuiz(this, 'q2', 'b')" data-correct="true">
+                  <span class="option-letter">B</span> Kabel VGA/HDMI dan RAM
+                </div>
+                <div class="quiz-option" onclick="selectQuiz(this, 'q2', 'c')">
+                  <span class="option-letter">C</span> Speaker dan printer
+                </div>
+                <div class="quiz-option" onclick="selectQuiz(this, 'q2', 'd')">
+                  <span class="option-letter">D</span> Webcam
+                </div>
+              </div>
+              <div class="quiz-feedback" id="feedback-q2"></div>
+            </div>
+
+            <div class="quiz-item" id="quiz3" style="margin-top: 24px;">
+              <p class="quiz-question">3. Langkah pertama dalam troubleshooting adalah?</p>
+              <div class="quiz-options">
+                <div class="quiz-option" onclick="selectQuiz(this, 'q3', 'a')">
+                  <span class="option-letter">A</span> Langsung ganti komponen
+                </div>
+                <div class="quiz-option" onclick="selectQuiz(this, 'q3', 'b')" data-correct="true">
+                  <span class="option-letter">B</span> Identifikasi masalah
+                </div>
+                <div class="quiz-option" onclick="selectQuiz(this, 'q3', 'c')">
+                  <span class="option-letter">C</span> Install ulang Windows
+                </div>
+                <div class="quiz-option" onclick="selectQuiz(this, 'q3', 'd')">
+                  <span class="option-letter">D</span> Bawa ke service center
+                </div>
+              </div>
+              <div class="quiz-feedback" id="feedback-q3"></div>
+            </div>
+
+            <div class="quiz-item" id="quiz4" style="margin-top: 24px;">
+              <p class="quiz-question">4. Komputer terasa sangat lambat. Apa penyebab yang PALING mungkin?</p>
+              <div class="quiz-options">
+                <div class="quiz-option" onclick="selectQuiz(this, 'q4', 'a')">
+                  <span class="option-letter">A</span> Keyboard rusak
+                </div>
+                <div class="quiz-option" onclick="selectQuiz(this, 'q4', 'b')">
+                  <span class="option-letter">B</span> Monitor terlalu terang
+                </div>
+                <div class="quiz-option" onclick="selectQuiz(this, 'q4', 'c')" data-correct="true">
+                  <span class="option-letter">C</span> RAM penuh atau virus
+                </div>
+                <div class="quiz-option" onclick="selectQuiz(this, 'q4', 'd')">
+                  <span class="option-letter">D</span> Speaker tidak berfungsi
+                </div>
+              </div>
+              <div class="quiz-feedback" id="feedback-q4"></div>
+            </div>
+
+            <div class="quiz-item" id="quiz5" style="margin-top: 24px;">
+              <p class="quiz-question">5. Komponen mana yang termasuk perangkat OUTPUT?</p>
+              <div class="quiz-options">
+                <div class="quiz-option" onclick="selectQuiz(this, 'q5', 'a')">
+                  <span class="option-letter">A</span> Keyboard
+                </div>
+                <div class="quiz-option" onclick="selectQuiz(this, 'q5', 'b')">
+                  <span class="option-letter">B</span> Mouse
+                </div>
+                <div class="quiz-option" onclick="selectQuiz(this, 'q5', 'c')" data-correct="true">
+                  <span class="option-letter">C</span> Monitor dan Printer
+                </div>
+                <div class="quiz-option" onclick="selectQuiz(this, 'q5', 'd')">
+                  <span class="option-letter">D</span> Webcam dan Scanner
+                </div>
+              </div>
+              <div class="quiz-feedback" id="feedback-q5"></div>
+            </div>
+
+            <div style="margin-top: 24px; text-align: center;">
+              <button class="btn btn-primary" onclick="checkAllQuiz()">✅ Periksa Semua Jawaban</button>
+            </div>
+          </div>
+
+          <!-- ===== AKTIVITAS ISIAN PEMECAHAN MASALAH TROUBLESHOOTING ===== -->
+          <div style="background: linear-gradient(135deg, #fef3c7, #fde68a); border-radius: 14px; padding: 28px; margin-top: 24px;">
+            <h4 style="margin-bottom: 20px; display: flex; align-items: center; gap: 12px; font-size: 1.2rem;">
+              <span style="width: 42px; height: 42px; background: linear-gradient(135deg, var(--warning), #d97706); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.2rem;">🔧</span>
+              Aktivitas Isian Pemecahan Masalah Troubleshooting 
+            </h4>
+            <p style="margin-bottom: 24px; font-size: 0.95rem; color: var(--text-muted); line-height: 1.7;">
+              Berdasarkan simulasi troubleshooting yang telah dilakukan, lengkapi uraian pemecahan masalah berikut. 
+              Diskusikan bersama kelompok dan tuliskan langkah-langkah troubleshooting secara sistematis.
+            </p>
+
+            <!-- Skenario 1: Komputer Tidak Menyala -->
+            <div class="troubleshoot-scenario" style="background: white; border-radius: 14px; padding: 24px; margin-bottom: 20px; border-left: 5px solid var(--danger);">
+              <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+                <span style="font-size: 2rem;">🔴</span>
+                <div>
+                  <h5 style="font-weight: 700; font-size: 1.1rem; color: var(--danger);">Skenario 1: Komputer Tidak Menyala Sama Sekali</h5>
+                  <p style="font-size: 0.85rem; color: var(--text-muted);">Pengguna menekan tombol power, tapi tidak ada reaksi apapun (layar mati, tidak ada suara kipas)</p>
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">1. Identifikasi Masalah - Apa kemungkinan penyebab masalah ini? </label>
+                <textarea class="form-input troubleshoot-input" id="ts1_identifikasi" rows="3" placeholder="Tuliskan kemungkinan penyebab..."></textarea>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">2. Langkah Pemeriksaan - Apa saja yang perlu diperiksa? </label>
+                <textarea class="form-input troubleshoot-input" id="ts1_pemeriksaan" rows="3" placeholder="Tuliskan langkah pemeriksaan ..."></textarea>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">3. Solusi Perbaikan - Bagaimana cara memperbaikinya? </label>
+                <textarea class="form-input troubleshoot-input" id="ts1_solusi" rows="3" placeholder="Tuliskan solusi "></textarea>
+              </div>
+            </div>
+
+            <!-- Skenario 2: Layar Blank/Hitam -->
+            <div class="troubleshoot-scenario" style="background: white; border-radius: 14px; padding: 24px; margin-bottom: 20px; border-left: 5px solid var(--purple);">
+              <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+                <span style="font-size: 2rem;">🖥️</span>
+                <div>
+                  <h5 style="font-weight: 700; font-size: 1.1rem; color: var(--purple);">Skenario 2: Komputer Menyala tapi Layar Hitam</h5>
+                  <p style="font-size: 0.85rem; color: var(--text-muted);">Kipas berputar, lampu power menyala, tapi monitor tidak menampilkan apapun</p>
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">1. Identifikasi Masalah - Komponen apa yang mungkin bermasalah? </label>
+                <textarea class="form-input troubleshoot-input" id="ts2_identifikasi" rows="3" placeholder="Tuliskan kemungkinan komponen bermasalah..."></textarea>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">2. Langkah Pemeriksaan - Urutan pemeriksaan yang tepat? </label>
+                <textarea class="form-input troubleshoot-input" id="ts2_pemeriksaan" rows="3" placeholder="Tuliskan urutan ..."></textarea>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">3. Solusi Perbaikan - Langkah perbaikan yang dilakukan? </label>
+                <textarea class="form-input troubleshoot-input" id="ts2_solusi" rows="3" placeholder="Tuliskan solusi..."></textarea>
+              </div>
+            </div>
+
+            <!-- Skenario 3: Komputer Lambat -->
+            <div class="troubleshoot-scenario" style="background: white; border-radius: 14px; padding: 24px; margin-bottom: 20px; border-left: 5px solid var(--cyan);">
+              <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+                <span style="font-size: 2rem;">🐢</span>
+                <div>
+                  <h5 style="font-weight: 700; font-size: 1.1rem; color: var(--cyan);">Skenario 3: Komputer Berjalan Sangat Lambat</h5>
+                  <p style="font-size: 0.85rem; color: var(--text-muted);">Aplikasi loading lama, sering hang/not responding, CPU usage tinggi</p>
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">1. Identifikasi Masalah - Apa penyebab komputer lambat? </label>
+                <textarea class="form-input troubleshoot-input" id="ts3_identifikasi" rows="3" placeholder="Tuliskan penyebab ..."></textarea>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">2. Langkah Pemeriksaan - Bagaimana cara mengeceknya? </label>
+                <textarea class="form-input troubleshoot-input" id="ts3_pemeriksaan" rows="3" placeholder="Tuliskan cara cek..."></textarea>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">3. Solusi Perbaikan - Bagaimana mengatasinya? </label>
+                <textarea class="form-input troubleshoot-input" id="ts3_solusi" rows="3" placeholder="Tuliskan solusi..."></textarea>
+              </div>
+            </div>
+
+            <!-- Kesimpulan Belajar (digabung dari Refleksi) -->
+            <div style="background: linear-gradient(135deg, var(--success-light), #6ee7b7); border-radius: 12px; padding: 24px; margin-top: 20px;">
+              <h5 style="margin-bottom: 16px; display: flex; align-items: center; gap: 10px; color: #166534; font-size: 1.1rem;">
+                <span style="width: 36px; height: 36px; background: linear-gradient(135deg, var(--success), #059669); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700;">💡</span>
+                Kesimpulan Belajar 
+              </h5>
+              
+              <div class="form-group">
+                <label class="form-label" style="color: #166534;">1. Tuliskan kesimpulan kelompok tentang metodologi troubleshooting yang efektif: </label>
+                <textarea class="form-input troubleshoot-input" id="ts_kesimpulan" rows="4" placeholder="Berdasarkan latihan di atas, metodologi troubleshooting yang efektif adalah:&#10;1. Identifikasi gejala masalah.."></textarea>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label" style="color: #166534;">2. Apa yang kelompok kalian pelajari hari ini tentang komponen komputer dan troubleshooting? </label>
+                <textarea class="form-input troubleshoot-input" id="kesimpulan_belajar" rows="4" placeholder="Tuliskan hal-hal yang kelompok kalian pelajari dari LKPD ini..."></textarea>
+              </div>
+              
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" style="color: #166534;">3. Bagian mana yang paling menantang bagi kelompok? Bagaimana kalian mengatasinya? </label>
+                <textarea class="form-input troubleshoot-input" id="kesimpulan_tantangan" rows="4" placeholder="Jelaskan kesulitan yang kelompok hadapi dan bagaimana cara mengatasinya..."></textarea>
+              </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 24px;">
+              <button class="btn btn-success" onclick="checkTroubleshootAnswers()" style="padding: 14px 28px; font-size: 1rem;">
+                ✅ Periksa Jawaban Troubleshooting
+              </button>
+              <div id="troubleshoot-feedback" style="margin-top: 16px; padding: 16px; border-radius: 12px; display: none;"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" onclick="goToStep(2)">← Kembali</button>
+        <button class="btn btn-primary" onclick="goToStep(4)">Lihat Hasil Kelompok →</button>
+      </div>
+    </section>
+
+    <!-- ===== SECTION 4: HASIL KELOMPOK ===== -->
+    <section class="section" id="section4">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon green">📊</div>
+          <div>
+            <div class="card-title">Hasil LKPD Kelompok</div>
+            <div class="card-desc">Ringkasan pencapaian kelompok Anda</div>
+          </div>
+        </div>
+        <div class="card-content">
+          <!-- Info Kelompok -->
+          <div style="display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 28px; padding: 20px; background: var(--secondary); border-radius: 14px;">
+            <div><strong>👥 Kelompok:</strong> <span id="summaryKelompok">-</span></div>
+            <div><strong>📚 Kelas:</strong> <span id="summaryKelas">-</span></div>
+            <div><strong>📅 Tanggal:</strong> <span id="summaryTanggal">-</span></div>
+          </div>
+
+          <!-- Anggota -->
+          <div style="margin-bottom: 28px;">
+            <h4 style="margin-bottom: 14px;">👤 Anggota Kelompok:</h4>
+            <div id="summaryMembers" style="display: flex; flex-wrap: wrap; gap: 10px;"></div>
+          </div>
+
+          <!-- Scoreboard -->
+          <div class="scoreboard">
+            <div class="score-label">🏆 Total Skor Kelompok</div>
+            <div class="score-total" id="totalScore">0</div>
+            <div class="score-max">dari 100 poin</div>
+            
+            <div class="score-breakdown">
+              <div class="score-card">
+                <div class="score-card-label">Brainstorming</div>
+                <div class="score-card-value" id="scoreA">0/10</div>
+              </div>
+              <div class="score-card">
+                <div class="score-card-label">Mencocokkan</div>
+                <div class="score-card-value" id="scoreB">0/10</div>
+              </div>
+              <div class="score-card">
+                <div class="score-card-label">Game</div>
+                <div class="score-card-value" id="scoreC">0/10</div>
+              </div>
+              <div class="score-card">
+                <div class="score-card-label">Quiz</div>
+                <div class="score-card-value" id="scoreD">0/20</div>
+              </div>
+              <div class="score-card">
+                <div class="score-card-label">🔧 Troubleshooting</div>
+                <div class="score-card-value" id="scoreF">0/30</div>
+              </div>
+              <div class="score-card">
+                <div class="score-card-label">💡 Kesimpulan</div>
+                <div class="score-card-value" id="scoreE">0/20</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Achievements -->
+          <div style="margin-bottom: 28px;">
+            <h4 style="margin-bottom: 14px;">🏅 Pencapaian Kelompok:</h4>
+            <div id="achievements" style="display: flex; flex-wrap: wrap; gap: 8px;"></div>
+          </div>
+
+          <!-- Predikat -->
+          <div id="predikat" style="text-align: center; padding: 24px; background: var(--secondary); border-radius: 14px; margin-bottom: 28px;">
+            <div style="font-size: 3rem; margin-bottom: 10px;">🎓</div>
+            <div style="font-size: 1.5rem; font-weight: 700;" id="predikatText">Belum Dinilai</div>
+            <div style="font-size: 0.95rem; color: var(--text-muted);" id="predikatDesc">Selesaikan semua aktivitas untuk mendapatkan predikat</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" onclick="goToStep(3)">← Kembali</button>
+        <div class="btn-group">
+          <button class="btn btn-outline" onclick="exportHTML()" style="background: var(--secondary); color: var(--text);">📄 Export HTML</button>
+          <button class="btn btn-primary" onclick="printResults()">🖨️ Cetak Hasil</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ===== STATE =====
+    let currentStep = 0;
+    let timerSeconds = 90 * 60;
+    let timerRunning = true;
+    let timerInterval;
+    let selectedComponent = null;
+    let gameScore = 0;
+    let quizAnswers = {};
+    let computerComponents = {
+      psu: true, cpu: true, ram: true, storage: true, vga: true, cable: true
+    };
+    let computerOn = false;
+
+    // ===== INITIALIZATION =====
+    document.addEventListener('DOMContentLoaded', function() {
+      loadFromStorage();
+      startTimer();
+      updateProgress();
+      setupAutoSave();
+      
+      if (!document.getElementById('tanggal').value) {
+        document.getElementById('tanggal').value = new Date().toISOString().split('T')[0];
+      }
+    });
+
+    // ===== TIMER =====
+    function startTimer() {
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        if (timerRunning && timerSeconds > 0) {
+          timerSeconds--;
+          updateTimerDisplay();
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      timerRunning = !timerRunning;
+      document.getElementById('timer').style.opacity = timerRunning ? '1' : '0.6';
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(timerSeconds / 60);
+      const secs = timerSeconds % 60;
+      document.getElementById('timerText').textContent = 
+        String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+      
+      const timer = document.getElementById('timer');
+      timer.classList.remove('warning', 'danger');
+      if (timerSeconds < 300) timer.classList.add('danger');
+      else if (timerSeconds < 600) timer.classList.add('warning');
+    }
+
+    // ===== NAVIGATION =====
+    function goToStep(step) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById('section' + step).classList.add('active');
+      
+      document.querySelectorAll('.step-item').forEach((s, i) => {
+        s.classList.remove('active');
+        if (i === step) s.classList.add('active');
+        if (i < step) s.classList.add('completed');
+      });
+      
+      currentStep = step;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      
+      if (step === 4) {
+        calculateScores();
+        updateSummary();
+      }
+      
+      saveToStorage();
+    }
+
+    // ===== TABS =====
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+      
+      event.target.classList.add('active');
+      document.getElementById('tab-' + tabId).classList.add('active');
+    }
+
+    // ===== FLASHCARD =====
+    function flipCard(card) {
+      card.classList.toggle('flipped');
+    }
+
+    // ===== GAME: KLASIFIKASI KOMPONEN =====
+    function selectComponent(chip, name, correctCategory) {
+      if (chip.classList.contains('used')) return;
+      
+      document.querySelectorAll('.drag-chip').forEach(c => c.style.outline = 'none');
+      chip.style.outline = '3px solid var(--primary)';
+      selectedComponent = { chip, name, correctCategory };
+    }
+
+    function placeComponent(category) {
+      if (!selectedComponent) {
+        alert('Pilih komponen terlebih dahulu!');
+        return;
+      }
+      
+      const slot = document.getElementById('slot-' + category);
+      const items = document.getElementById('items-' + category);
+      
+      if (category === selectedComponent.correctCategory) {
+        items.innerHTML += `<div style="color: var(--success);">✓ ${selectedComponent.name}</div>`;
+        slot.classList.add('filled');
+        gameScore++;
+      } else {
+        items.innerHTML += `<div style="color: var(--danger);">✗ ${selectedComponent.name}</div>`;
+        slot.classList.add('wrong');
+        setTimeout(() => slot.classList.remove('wrong'), 1000);
+      }
+      
+      selectedComponent.chip.classList.add('used');
+      selectedComponent.chip.style.outline = 'none';
+      selectedComponent = null;
+      
+      document.getElementById('gameScore').textContent = `Skor: ${gameScore}/10`;
+      saveToStorage();
+    }
+
+    function resetGame() {
+      gameScore = 0;
+      selectedComponent = null;
+      document.getElementById('gameScore').textContent = 'Skor: 0/10';
+      document.querySelectorAll('.drag-chip').forEach(c => {
+        c.classList.remove('used');
+        c.style.outline = 'none';
+      });
+      document.querySelectorAll('.component-slot').forEach(s => {
+        s.classList.remove('filled', 'wrong');
+      });
+      ['input', 'proses', 'output', 'storage'].forEach(cat => {
+        document.getElementById('items-' + cat).innerHTML = '';
+      });
+    }
+
+    // ===== SIMULATION =====
+    function toggleComponent(comp) {
+      computerComponents[comp] = !computerComponents[comp];
+      const el = document.getElementById('status-' + comp);
+      el.classList.toggle('active', computerComponents[comp]);
+      el.classList.toggle('error', !computerComponents[comp]);
+      updateComputerState();
+    }
+
+    function togglePower() {
+      computerOn = !computerOn;
+      updateComputerState();
+    }
+
+    function updateComputerState() {
+      const screen = document.getElementById('computerScreen');
+      const screenText = document.getElementById('screenText');
+      const powerBtn = document.getElementById('powerBtn');
+      
+      if (!computerOn) {
+        screen.style.background = '#111827';
+        screenText.textContent = '💤 Komputer Mati';
+        powerBtn.classList.remove('on');
+        return;
+      }
+      
+      powerBtn.classList.add('on');
+      
+      if (!computerComponents.psu || !computerComponents.cable) {
+        screen.style.background = '#111827';
+        screenText.textContent = '⚠️ Tidak ada daya!';
+        screenText.style.color = '#ef4444';
+        return;
+      }
+      
+      if (!computerComponents.cpu) {
+        screen.style.background = '#111827';
+        screenText.innerHTML = '🔴 CPU Error<br><small>Tidak dapat boot</small>';
+        screenText.style.color = '#ef4444';
+        return;
+      }
+      
+      if (!computerComponents.ram) {
+        screen.style.background = '#111827';
+        screenText.innerHTML = '🔵 No RAM Detected<br><small>Beep beep beep...</small>';
+        screenText.style.color = '#3b82f6';
+        return;
+      }
+      
+      if (!computerComponents.vga) {
+        screen.style.background = '#111827';
+        screenText.textContent = '⚫ No Display Signal';
+        screenText.style.color = '#9ca3af';
+        return;
+      }
+      
+      if (!computerComponents.storage) {
+        screen.style.background = '#111827';
+        screenText.innerHTML = '💿 No Boot Device<br><small>Insert boot media</small>';
+        screenText.style.color = '#f59e0b';
+        return;
+      }
+      
+      // All components working
+      screen.style.background = 'linear-gradient(135deg, #1e3a5f, #0f172a)';
+      screenText.innerHTML = '✅ Windows Loading...<br><small style="font-size: 0.7rem;">Semua komponen berfungsi!</small>';
+      screenText.style.color = '#10b981';
+    }
+
+    function randomizeProblem() {
+      const components = ['psu', 'cpu', 'ram', 'storage', 'vga', 'cable'];
+      const problemCount = Math.floor(Math.random() * 2) + 1;
+      
+      // Reset all
+      components.forEach(c => {
+        computerComponents[c] = true;
+        document.getElementById('status-' + c).classList.add('active');
+        document.getElementById('status-' + c).classList.remove('error');
+      });
+      
+      // Create random problems
+      for (let i = 0; i < problemCount; i++) {
+        const randomComp = components[Math.floor(Math.random() * components.length)];
+        computerComponents[randomComp] = false;
+        document.getElementById('status-' + randomComp).classList.remove('active');
+        document.getElementById('status-' + randomComp).classList.add('error');
+      }
+      
+      computerOn = true;
+      updateComputerState();
+    }
+
+    function resetSimulation() {
+      Object.keys(computerComponents).forEach(c => {
+        computerComponents[c] = true;
+        document.getElementById('status-' + c).classList.add('active');
+        document.getElementById('status-' + c).classList.remove('error');
+      });
+      computerOn = false;
+      updateComputerState();
+    }
+
+    // ===== QUIZ =====
+    function selectQuiz(option, quizId, answer) {
+      const container = option.closest('.quiz-item');
+      container.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('selected'));
+      option.classList.add('selected');
+      quizAnswers[quizId] = answer;
+      saveToStorage();
+    }
+
+    function checkAllQuiz() {
+      for (let i = 1; i <= 5; i++) {
+        const container = document.getElementById('quiz' + i);
+        const feedback = document.getElementById('feedback-q' + i);
+        const selected = container.querySelector('.quiz-option.selected');
+        
+        if (!selected) {
+          feedback.textContent = '⚠️ Belum dijawab!';
+          feedback.className = 'quiz-feedback show incorrect';
+          continue;
+        }
+        
+        const isCorrect = selected.hasAttribute('data-correct');
+        
+        container.querySelectorAll('.quiz-option').forEach(o => {
+          o.classList.remove('correct', 'incorrect');
+          if (o.hasAttribute('data-correct')) o.classList.add('correct');
+          else if (o === selected && !isCorrect) o.classList.add('incorrect');
+        });
+        
+        feedback.textContent = isCorrect ? '✅ Benar! Jawaban tepat.' : '❌ Kurang tepat. Lihat jawaban yang benar.';
+        feedback.className = 'quiz-feedback show ' + (isCorrect ? 'correct' : 'incorrect');
+      }
+      saveToStorage();
+    }
+
+    // ===== TROUBLESHOOTING CHECK =====
+    function checkTroubleshootAnswers() {
+      const fields = [
+        'ts1_identifikasi', 'ts1_pemeriksaan', 'ts1_solusi',
+        'ts2_identifikasi', 'ts2_pemeriksaan', 'ts2_solusi',
+        'ts3_identifikasi', 'ts3_pemeriksaan', 'ts3_solusi',
+        'ts_kesimpulan'
+      ];
+      
+      let filledCount = 0;
+      let totalLength = 0;
+      
+      fields.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.value.trim().length > 20) {
+          filledCount++;
+          totalLength += el.value.trim().length;
+        }
+      });
+      
+      const feedback = document.getElementById('troubleshoot-feedback');
+      feedback.style.display = 'block';
+      
+      if (filledCount >= 9 && totalLength > 500) {
+        feedback.style.background = 'var(--success-light)';
+        feedback.style.color = '#166534';
+        feedback.innerHTML = `<strong>✅ Excellent!</strong> Semua jawaban troubleshooting telah diisi dengan lengkap! Kelompok mendapat skor maksimal.`;
+      } else if (filledCount >= 6 && totalLength > 300) {
+        feedback.style.background = 'var(--primary-light)';
+        feedback.style.color = 'var(--primary-dark)';
+        feedback.innerHTML = `<strong>👍 Bagus!</strong> Jawaban cukup lengkap (${filledCount}/10 terisi). Lengkapi jawaban yang kurang detail untuk skor maksimal.`;
+      } else if (filledCount >= 3) {
+        feedback.style.background = 'var(--warning-light)';
+        feedback.style.color = '#92400e';
+        feedback.innerHTML = `<strong>⚠️ Perlu Dilengkapi!</strong> Baru ${filledCount}/10 jawaban yang terisi. Diskusikan dengan kelompok untuk mengisi jawaban lainnya.`;
+      } else {
+        feedback.style.background = 'var(--danger-light)';
+        feedback.style.color = '#991b1b';
+        feedback.innerHTML = `<strong>❌ Belum Lengkap!</strong> Hanya ${filledCount}/10 jawaban terisi. Kerjakan bersama kelompok untuk mengisi semua isian troubleshooting.`;
+      }
+      
+      saveToStorage();
+    }
+
+    // ===== SCORING =====
+    function calculateScores() {
+      let scoreA = 0, scoreB = 0, scoreC = 0, scoreD = 0, scoreE = 0, scoreF = 0;
+      
+      // Score A - Brainstorming (10 poin)
+      const brainstorming = document.getElementById('brainstorming').value.trim();
+      const lines = brainstorming.split('\n').filter(l => l.trim().length > 5);
+      if (lines.length >= 8) scoreA = 10;
+      else if (lines.length >= 6) scoreA = 8;
+      else if (lines.length >= 4) scoreA = 5;
+      else if (lines.length >= 2) scoreA = 3;
+      
+      // Score B - Matching (10 poin)
+      const matchAnswers = { match1: 'b', match2: 'a', match3: 'b', match4: 'c', match5: 'd' };
+      Object.keys(matchAnswers).forEach(id => {
+        if (document.getElementById(id).value === matchAnswers[id]) scoreB += 2;
+      });
+      
+      // Score C - Game (10 poin)
+      scoreC = gameScore;
+      
+      // Score D - Quiz (20 poin)
+      const quizCorrect = { q1: 'a', q2: 'b', q3: 'b', q4: 'c', q5: 'c' };
+      Object.keys(quizCorrect).forEach(q => {
+        if (quizAnswers[q] === quizCorrect[q]) scoreD += 4;
+      });
+      
+      // Score F - Troubleshooting (30 poin)
+      const tsFields = [
+        { id: 'ts1_identifikasi', points: 3 },
+        { id: 'ts1_pemeriksaan', points: 3 },
+        { id: 'ts1_solusi', points: 4 },
+        { id: 'ts2_identifikasi', points: 3 },
+        { id: 'ts2_pemeriksaan', points: 3 },
+        { id: 'ts2_solusi', points: 4 },
+        { id: 'ts3_identifikasi', points: 3 },
+        { id: 'ts3_pemeriksaan', points: 3 },
+        { id: 'ts3_solusi', points: 4 }
+      ];
+      
+      tsFields.forEach(field => {
+        const el = document.getElementById(field.id);
+        if (el && el.value.trim().length > 30) scoreF += field.points;
+        else if (el && el.value.trim().length > 15) scoreF += Math.floor(field.points / 2);
+      });
+      
+      // Score E - Kesimpulan Belajar (20 poin)
+      if (document.getElementById('ts_kesimpulan').value.trim().length > 50) scoreE += 10;
+      else if (document.getElementById('ts_kesimpulan').value.trim().length > 20) scoreE += 5;
+      if (document.getElementById('kesimpulan_belajar').value.trim().length > 30) scoreE += 5;
+      if (document.getElementById('kesimpulan_tantangan').value.trim().length > 30) scoreE += 5;
+      
+      const total = scoreA + scoreB + scoreC + scoreD + scoreE + scoreF;
+      
+      // Update display
+      document.getElementById('scoreA').textContent = scoreA + '/10';
+      document.getElementById('scoreB').textContent = scoreB + '/10';
+      document.getElementById('scoreC').textContent = scoreC + '/10';
+      document.getElementById('scoreD').textContent = scoreD + '/20';
+      document.getElementById('scoreE').textContent = scoreE + '/20';
+      document.getElementById('scoreF').textContent = scoreF + '/30';
+      document.getElementById('totalScore').textContent = total;
+      
+      // Update achievements
+      updateAchievements(scoreA, scoreB, scoreC, scoreD, scoreE, scoreF, total);
+      
+      // Update predikat
+      updatePredikat(total);
+      
+      updateProgress();
+      return { scoreA, scoreB, scoreC, scoreD, scoreE, scoreF, total };
+    }
+
+    function updateAchievements(a, b, c, d, e, f, total) {
+      const achievements = document.getElementById('achievements');
+      let html = '';
+      
+      if (a === 10) html += '<span class="achievement gold">🏆 Brainstormer Hebat</span>';
+      if (b === 10) html += '<span class="achievement gold">🎯 Pencocokan Sempurna</span>';
+      if (c === 10) html += '<span class="achievement gold">🎮 Master Game</span>';
+      if (d === 20) html += '<span class="achievement gold">🧠 Quiz Champion</span>';
+      if (f >= 25) html += '<span class="achievement gold">🔧 Troubleshooter Expert</span>';
+      if (e === 20) html += '<span class="achievement gold">💡 Kesimpulan Lengkap</span>';
+      if (total >= 90) html += '<span class="achievement gold">⭐ Kelompok Terbaik</span>';
+      if (total >= 80 && total < 90) html += '<span class="achievement silver">🌟 Kelompok Unggul</span>';
+      if (total >= 60 && total < 80) html += '<span class="achievement bronze">✨ Kelompok Kompeten</span>';
+      if (html === '') html = '<span class="achievement locked">🔒 Belum ada pencapaian</span>';
+      
+      achievements.innerHTML = html;
+    }
+
+    function updatePredikat(total) {
+      const predikatText = document.getElementById('predikatText');
+      const predikatDesc = document.getElementById('predikatDesc');
+      const predikat = document.getElementById('predikat');
+      
+      if (total >= 90) {
+        predikatText.textContent = '🌟 SANGAT BAIK';
+        predikatDesc.textContent = 'Luar biasa! Kelompok kalian menguasai materi dengan sangat baik!';
+        predikat.style.background = 'linear-gradient(135deg, #fef3c7, #fde68a)';
+      } else if (total >= 80) {
+        predikatText.textContent = '⭐ BAIK';
+        predikatDesc.textContent = 'Bagus sekali! Kelompok kalian memahami materi dengan baik!';
+        predikat.style.background = 'linear-gradient(135deg, #dbeafe, #bfdbfe)';
+      } else if (total >= 60) {
+        predikatText.textContent = '👍 CUKUP';
+        predikatDesc.textContent = 'Cukup baik! Terus tingkatkan pemahaman kelompok!';
+        predikat.style.background = 'linear-gradient(135deg, #dcfce7, #bbf7d0)';
+      } else {
+        predikatText.textContent = '📚 PERLU BELAJAR LAGI';
+        predikatDesc.textContent = 'Jangan menyerah! Pelajari kembali materi dan coba lagi!';
+        predikat.style.background = 'var(--secondary)';
+      }
+    }
+
+    function updateSummary() {
+      document.getElementById('summaryKelompok').textContent = document.getElementById('namaKelompok').value || '-';
+      document.getElementById('summaryKelas').textContent = document.getElementById('kelas').value || '-';
+      document.getElementById('summaryTanggal').textContent = document.getElementById('tanggal').value || '-';
+      
+      const members = [];
+      for (let i = 1; i <= 5; i++) {
+        const name = document.getElementById('member' + i).value.trim();
+        if (name) {
+          const role = i === 1 ? 'role-ketua' : (i === 2 ? 'role-sekretaris' : 'role-anggota');
+          const label = i === 1 ? '👑' : (i === 2 ? '📝' : '');
+          members.push(`<span class="role-badge ${role}">${label} ${name}</span>`);
+        }
+      }
+      document.getElementById('summaryMembers').innerHTML = members.join('') || '<span style="color: var(--text-muted);">Belum diisi</span>';
+    }
+
+    // ===== PROGRESS =====
+    function updateProgress() {
+      let filled = 0;
+      const fields = ['namaKelompok', 'kelas', 'member1', 'brainstorming', 'match1', 'match2', 'match3', 'match4', 'match5',
+                      'ts1_identifikasi', 'ts1_solusi', 'ts2_identifikasi', 'ts2_solusi', 'ts3_identifikasi', 'ts3_solusi',
+                      'ts_kesimpulan', 'kesimpulan_belajar', 'kesimpulan_tantangan'];
+      
+      fields.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.value.trim()) filled++;
+      });
+      
+      filled += gameScore > 0 ? 1 : 0;
+      filled += Object.keys(quizAnswers).length > 0 ? 1 : 0;
+      
+      const progress = Math.round((filled / 20) * 100);
+      document.getElementById('progressFill').style.width = progress + '%';
+      document.getElementById('progressText').textContent = progress + '%';
+    }
+
+    // ===== STORAGE =====
+    function saveToStorage() {
+      const data = {
+        currentStep, timerSeconds, gameScore, quizAnswers, computerComponents,
+        fields: {}
+      };
+      
+      const fieldIds = ['namaKelompok', 'kelas', 'tanggal', 'sekolah', 'member1', 'member2', 'member3', 'member4', 'member5',
+                        'brainstorming', 'match1', 'match2', 'match3', 'match4', 'match5',
+                        'ts1_identifikasi', 'ts1_pemeriksaan', 'ts1_solusi',
+                        'ts2_identifikasi', 'ts2_pemeriksaan', 'ts2_solusi',
+                        'ts3_identifikasi', 'ts3_pemeriksaan', 'ts3_solusi', 
+                        'ts_kesimpulan', 'kesimpulan_belajar', 'kesimpulan_tantangan'];
+      
+      fieldIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) data.fields[id] = el.value;
+      });
+      
+      localStorage.setItem('lkpd-kelompok-data', JSON.stringify(data));
+    }
+
+    function loadFromStorage() {
+      const saved = localStorage.getItem('lkpd-kelompok-data');
+      if (saved) {
+        try {
+          const data = JSON.parse(saved);
+          timerSeconds = data.timerSeconds || 90 * 60;
+          gameScore = data.gameScore || 0;
+          quizAnswers = data.quizAnswers || {};
+          
+          Object.keys(data.fields || {}).forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.value = data.fields[id];
+          });
+          
+          document.getElementById('gameScore').textContent = `Skor: ${gameScore}/10`;
+          updateTimerDisplay();
+          updateProgress();
+        } catch (e) {
+          console.error('Error loading:', e);
+        }
+      }
+    }
+
+    function setupAutoSave() {
+      document.querySelectorAll('input, textarea, select').forEach(input => {
+        input.addEventListener('change', () => { saveToStorage(); updateProgress(); });
+        input.addEventListener('input', () => { saveToStorage(); updateProgress(); });
+      });
+    }
+
+    // ===== RESET =====
+    function resetAll() {
+      if (confirm('⚠️ Apakah kelompok yakin ingin menghapus SEMUA data dan memulai dari awal?')) {
+        localStorage.removeItem('lkpd-kelompok-data');
+        location.reload();
+      }
+    }
+
+    // ===== PRINT =====
+    function printResults() {
+      calculateScores();
+      updateSummary();
+      document.querySelectorAll('.section').forEach(s => s.classList.add('active'));
+      
+      setTimeout(() => {
+        window.print();
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.getElementById('section' + currentStep).classList.add('active');
+      }, 100);
+    }
+
+    // ===== EXPORT HTML =====
+    function exportHTML() {
+      const scores = calculateScores();
+      const kelompok = document.getElementById('namaKelompok').value || 'Kelompok';
+      const kelas = document.getElementById('kelas').value || 'Kelas';
+      const tanggal = document.getElementById('tanggal').value || '-';
+      
+      const members = [];
+      for (let i = 1; i <= 5; i++) {
+        const name = document.getElementById('member' + i).value.trim();
+        if (name) members.push(name);
+      }
+      
+      const htmlContent = `<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hasil LKPD - ${kelompok}</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', sans-serif; background: #f8fafc; color: #1e293b; line-height: 1.6; padding: 20px; }
+    .container { max-width: 800px; margin: 0 auto; background: white; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); overflow: hidden; }
+    .header { background: linear-gradient(135deg, #6366f1, #4f46e5); color: white; padding: 40px; text-align: center; }
+    .header h1 { font-size: 1.5rem; margin-bottom: 8px; }
+    .content { padding: 30px; }
+    .score-box { background: linear-gradient(135deg, #6366f1, #4f46e5); color: white; border-radius: 16px; padding: 40px; text-align: center; margin-bottom: 30px; }
+    .score-total { font-size: 4rem; font-weight: 800; }
+    .members { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0; }
+    .member-badge { padding: 8px 16px; background: #e0e7ff; border-radius: 20px; font-size: 0.9rem; }
+    .section { margin-bottom: 30px; }
+    .section-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 2px solid #e2e8f0; }
+    .score-item { display: flex; justify-content: space-between; padding: 15px; background: #f1f5f9; border-radius: 10px; margin-bottom: 10px; }
+    @media print { body { padding: 0; background: white; } .container { box-shadow: none; } .score-box { -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>📋 LEMBAR KERJA PESERTA DIDIK (LKPD)</h1>
+      <p>Komponen Komputer & Troubleshooting - Kerja Kelompok</p>
+      <div style="margin-top: 15px;">
+        <span style="background: rgba(255,255,255,0.2); padding: 8px 16px; border-radius: 20px; margin: 5px;">👥 ${kelompok}</span>
+        <span style="background: rgba(255,255,255,0.2); padding: 8px 16px; border-radius: 20px; margin: 5px;">📚 ${kelas}</span>
+        <span style="background: rgba(255,255,255,0.2); padding: 8px 16px; border-radius: 20px; margin: 5px;">📅 ${tanggal}</span>
+      </div>
+    </div>
+    
+    <div class="content">
+      <div class="section">
+        <div class="section-title">👤 Anggota Kelompok</div>
+        <div class="members">${members.map((m, i) => `<span class="member-badge">${i === 0 ? '👑 ' : ''}${m}</span>`).join('')}</div>
+      </div>
+
+      <div class="score-box">
+        <div style="opacity: 0.9;">Total Skor Kelompok</div>
+        <div class="score-total">${scores.total}</div>
+        <div style="opacity: 0.9;">dari 100 poin</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">📊 Rincian Nilai</div>
+        <div class="score-item"><span>Brainstorming</span><strong>${scores.scoreA}/10</strong></div>
+        <div class="score-item"><span>Mencocokkan</span><strong>${scores.scoreB}/10</strong></div>
+        <div class="score-item"><span>Game</span><strong>${scores.scoreC}/10</strong></div>
+        <div class="score-item"><span>Quiz</span><strong>${scores.scoreD}/20</strong></div>
+        <div class="score-item"><span>🔧 Troubleshooting</span><strong>${scores.scoreF}/30</strong></div>
+        <div class="score-item"><span>Refleksi & Kesimpulan</span><strong>${scores.scoreE}/20</strong></div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">🔧 Hasil Analisis Troubleshooting</div>
+        <div style="padding: 15px; background: #fef3c7; border-radius: 10px; margin-bottom: 15px; border-left: 4px solid #f59e0b;">
+          <strong>Skenario 1: Komputer Tidak Menyala</strong><br>
+          <p style="margin: 8px 0;"><em>Identifikasi:</em> ${document.getElementById('ts1_identifikasi').value || '-'}</p>
+          <p style="margin: 8px 0;"><em>Pemeriksaan:</em> ${document.getElementById('ts1_pemeriksaan').value || '-'}</p>
+          <p style="margin: 8px 0;"><em>Solusi:</em> ${document.getElementById('ts1_solusi').value || '-'}</p>
+        </div>
+        <div style="padding: 15px; background: #f3e8ff; border-radius: 10px; margin-bottom: 15px; border-left: 4px solid #8b5cf6;">
+          <strong>Skenario 2: Layar Hitam</strong><br>
+          <p style="margin: 8px 0;"><em>Identifikasi:</em> ${document.getElementById('ts2_identifikasi').value || '-'}</p>
+          <p style="margin: 8px 0;"><em>Pemeriksaan:</em> ${document.getElementById('ts2_pemeriksaan').value || '-'}</p>
+          <p style="margin: 8px 0;"><em>Solusi:</em> ${document.getElementById('ts2_solusi').value || '-'}</p>
+        </div>
+        <div style="padding: 15px; background: #cffafe; border-radius: 10px; margin-bottom: 15px; border-left: 4px solid #06b6d4;">
+          <strong>Skenario 3: Komputer Lambat</strong><br>
+          <p style="margin: 8px 0;"><em>Identifikasi:</em> ${document.getElementById('ts3_identifikasi').value || '-'}</p>
+          <p style="margin: 8px 0;"><em>Pemeriksaan:</em> ${document.getElementById('ts3_pemeriksaan').value || '-'}</p>
+          <p style="margin: 8px 0;"><em>Solusi:</em> ${document.getElementById('ts3_solusi').value || '-'}</p>
+        </div>
+        <div style="padding: 15px; background: #d1fae5; border-radius: 10px; border-left: 4px solid #10b981;">
+          <strong>💡 Kesimpulan Troubleshooting:</strong><br>${document.getElementById('ts_kesimpulan').value || '-'}
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">📝 Refleksi Kelompok</div>
+        <div style="padding: 15px; background: #f1f5f9; border-radius: 10px; margin-bottom: 15px;">
+          <strong>Yang dipelajari:</strong><br>${document.getElementById('refleksi1').value || '-'}
+        </div>
+        <div style="padding: 15px; background: #f1f5f9; border-radius: 10px;">
+          <strong>Tantangan:</strong><br>${document.getElementById('refleksi2').value || '-'}
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align: center; padding: 20px; background: #f8fafc; border-top: 1px solid #e2e8f0; font-size: 0.8rem; color: #64748b;">
+      <p>📄 Diekspor pada ${new Date().toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</p>
+    </div>
+  </div>
+</body>
+</html>`;
+
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `LKPD_${kelompok.replace(/\s+/g, '_')}_${kelas.replace(/\s+/g, '_')}.html`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
